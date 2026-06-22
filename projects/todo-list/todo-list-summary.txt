@@ -1,0 +1,62 @@
+Todo-list 專案 — Angular 學習總結
+
+簡介
+這份檔案說明一名前端新手可以透過 `todo-list` 專案學到哪些 Angular 的核心概念與功能，並就每個項目簡短說明如何在專案中觀察或練習。
+
+學習項目與說明
+
+1. 專案結構與 Angular CLI
+- 說明：了解 `angular.json`、`tsconfig.*.json` 與 `src/` 結構，以及如何使用 Angular CLI 建立與啟動專案。
+- 在專案中看：根目錄的 `angular.json` 與 `package.json`、啟動程式碼 `projects/todo-list/src/main.ts`。
+
+2. 元件 (Components)
+- 說明：Component 是 UI 的基本單位，包含 template、style 與 class 邏輯。學會建立、匯入與組合元件。
+- 在專案中看：`projects/todo-list/src/app/app.ts` 與 `projects/todo-list/src/app/app.html`。
+
+3. 模板與資料綁定 (Templates & Data Binding)
+- 說明：包含插值 (`{{ }}`)、屬性綁定 (`[attr]` / `[property]`) 與事件綁定 (`(click)` 等)。學會讓 UI 與元件資料互動。
+- 在專案中看：`app.html` 中的資料顯示與按鈕事件處理。
+
+4. 指令 (Directives)
+- 說明：內建結構性指令如 `*ngIf`、`*ngFor` 可以動態新增/移除或重複 DOM；屬性指令可改變外觀或行為。
+- 在專案中看：todo 列表的迭代與條件顯示，通常在 `app.html` 或 list 類 template 中可見。
+
+5. 服務與依賴注入 (Services & Dependency Injection)
+- 說明：透過服務封裝可重複使用的邏輯（例如管理 todo 狀態），並使用 DI 注入到元件中以維持單一責任。
+- 在專案中看：搜尋 `service` 或檢視資料管理相關的 TypeScript 檔案（若專案有 `todo.service.ts`）。
+
+6. 路由 (Routing)
+- 說明：使用 `Router` 與 route 定義做 SPA 導頁，學習設定路由模組與導航守衛（若有）。
+- 在專案中看：如果專案包含 routing，檢查 `app-routing-module.ts` 或 `app.routes.ts`。
+
+7. 表單 (Forms)
+- 說明：學習 template-driven 或 reactive forms，處理使用者輸入、驗證與錯誤顯示。
+- 在專案中看：新增 todo 的輸入欄位與驗證邏輯（檔案可能在 `app` 資料夾內）。
+
+8. 生命週期鉤子 (Lifecycle Hooks)
+- 說明：像 `ngOnInit()`, `ngOnChanges()` 等方法，有助於在元件建立或資料變動時執行初始化或清理邏輯。
+- 在專案中看：元件類別中的生命週期方法實作。
+
+9. 非同步資料與 RxJS (Observables)
+- 說明：若專案使用 HTTP 或事件流，會用到 `Observable`、`Subject` 與常見的 RxJS 運算子，學習訂閱與取消訂閱以避免記憶體洩漏。
+- 在專案中看：任何呼叫後端或使用事件串流的程式碼段。
+
+10. 測試 (Unit Testing)
+- 說明：使用 Karma/Jasmine 或 Jest 撰寫元件與服務測試，了解如何建立測試檔並執行 `ng test`。
+- 在專案中看：`app.spec.ts` 或其他 `*.spec.ts` 測試檔案，例如 `projects/todo-list/src/app/app.spec.ts`。
+
+11. 樣式與全域 CSS
+- 說明：了解元件樣式隔離 (ViewEncapsulation)、全域樣式與元件級樣式差異。
+- 在專案中看：`styles.css` 與 `app.css`。
+
+12. 建置與部署基礎
+- 說明：用 `ng build` 或 `npm run build` 建置生產檔案，理解 production mode 與 tree-shaking、AOT 等概念。
+- 在專案中看：`package.json` 的 scripts 與 `angular.json` 的 build target。
+
+如何學習與實作建議
+- 從閱讀 `projects/todo-list/src/app/app.html` 與 `app.ts` 開始，執行專案並在瀏覽器中觀察變化。
+- 嘗試新增一項小功能：例如「標記完成/未完成」、「新增過濾器」或「永久化到 localStorage」。
+- 為服務撰寫簡單單元測試，並執行 `npm test` 或 `ng test`。
+
+結語
+透過 `todo-list` 這類小型但實用的專案，新手可以系統性地練習 Angular 的核心概念：元件化設計、資料綁定、指令使用、服務與 DI，以及路由與表單處理。建議採取「閱讀→修改→擴充→測試」的循環學習方式，逐步把每個概念實作並理解其原因與最佳實踐。
