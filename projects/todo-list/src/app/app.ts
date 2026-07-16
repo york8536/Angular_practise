@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TodoInput } from './components/todo-input/todo-input';
+import { TodoList } from './components/todo-list/todo-list';
 
 interface Todo {
   text: string;
@@ -8,7 +10,11 @@ interface Todo {
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [
+    FormsModule,
+    TodoInput,
+    TodoList
+    ],
   templateUrl: './app.html',
 })
 export class App {
@@ -19,24 +25,18 @@ export class App {
     { text: '做 Todo List', completed: false }
   ]);
 
-  addTodo() {
-    if (!this.newTodo.trim()) return;
+  addTodo(text: string) {
 
+    if (!text.trim()) return;
+  
     this.todos.update(list => [
       ...list,
-      { text: this.newTodo, completed: false }
+      {
+        text,
+        completed: false
+      }
     ]);
-
-    this.saveToLocalStorage();
-
-    this.newTodo = '';
-  }
-
-  deleteTodo(index: number) {
-    this.todos.update(list =>
-      list.filter((_, i) => i !== index)
-    );
-
+  
     this.saveToLocalStorage();
   }
 
@@ -65,5 +65,13 @@ export class App {
       'todos',
       JSON.stringify(this.todos())
     );
+  }
+
+  deleteTodo(index: number) {
+    this.todos.update(list =>
+      list.filter((_, i) => i !== index)
+    );
+  
+    this.saveToLocalStorage();
   }
 }

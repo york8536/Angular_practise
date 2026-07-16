@@ -5,50 +5,16 @@
       Todo List
     </h1>
 
-    <div class="flex gap-2 mb-4">
-      <input
-        [(ngModel)]="newTodo"
-        placeholder="輸入待辦事項"
-        class="flex-1 border rounded px-3 py-2"
-      />
+    <app-todo-input
+      (add)="addTodo($event)"
+    ></app-todo-input>
 
-      <button
-        (click)="addTodo()"
-        class="bg-blue-500 text-white px-4 py-2 rounded"
-      >
-        新增
-      </button>
-    </div>
-
-    <ul class="space-y-2">
-      @for (todo of todos(); track todo; let i = $index) {
-        <li class="flex items-center justify-between p-2 border rounded">
-
-          <div class="flex items-center gap-2">
-            <input
-              type="checkbox"
-              [checked]="todo.completed"
-              (change)="toggleTodo(i)"
-            />
-
-            <span
-              [class.line-through]="todo.completed"
-              class="text-gray-800"
-            >
-              {{ todo.text }}
-            </span>
-          </div>
-
-          <button
-            (click)="deleteTodo(i)"
-            class="text-red-500 hover:text-red-700"
-          >
-            刪除
-          </button>
-
-        </li>
-      }
-    </ul>
+    <app-todo-list
+      [todos]="todos()"
+      (delete)="deleteTodo($event)"
+      (toggle)="toggleTodo($event)"
+    >
+    </app-todo-list>
 
   </div>
 </div>
