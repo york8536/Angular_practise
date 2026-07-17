@@ -10,7 +10,7 @@
     ></app-todo-input>
 
     <app-todo-list
-      [todos]="todos()"
+      [todos]="todos"
       (delete)="deleteTodo($event)"
       (toggle)="toggleTodo($event)"
     >

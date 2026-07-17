@@ -1,77 +1,29 @@
-import { Component, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component } from '@angular/core';
 import { TodoInput } from './components/todo-input/todo-input';
 import { TodoList } from './components/todo-list/todo-list';
-
-interface Todo {
-  text: string;
-  completed: boolean;
-}
+import { TodoItem, TodoService } from './services/todo';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    FormsModule,
-    TodoInput,
-    TodoList
-    ],
+  imports: [TodoInput, TodoList],
   templateUrl: './app.html',
 })
 export class App {
-  newTodo = '';
+  constructor(private todoService: TodoService) {}
 
-  todos = signal<Todo[]>([
-    { text: '學 Angular', completed: false },
-    { text: '做 Todo List', completed: false }
-  ]);
-
-  addTodo(text: string) {
-
-    if (!text.trim()) return;
-  
-    this.todos.update(list => [
-      ...list,
-      {
-        text,
-        completed: false
-      }
-    ]);
-  
-    this.saveToLocalStorage();
+  get todos(): TodoItem[] {
+    return this.todoService.todos();
   }
 
-  toggleTodo(index: number) {
-    this.todos.update(list =>
-      list.map((todo, i) =>
-        i === index
-          ? { ...todo, completed: !todo.completed }
-          : todo
-      )
-    );
-
-    this.saveToLocalStorage();
+  addTodo(text: string): void {
+    this.todoService.addTodo(text);
   }
 
-  ngOnInit() {
-    const saved = localStorage.getItem('todos');
-
-    if (saved) {
-      this.todos.set(JSON.parse(saved));
-    }
+  deleteTodo(index: number): void {
+    this.todoService.deleteTodo(index);
   }
 
-  saveToLocalStorage() {
-    localStorage.setItem(
-      'todos',
-      JSON.stringify(this.todos())
-    );
-  }
-
-  deleteTodo(index: number) {
-    this.todos.update(list =>
-      list.filter((_, i) => i !== index)
-    );
-  
-    this.saveToLocalStorage();
+  toggleTodo(index: number): void {
+    this.todoService.toggleTodo(index);
   }
 }

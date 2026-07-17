@@ -1,36 +1,27 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TodoItem } from '../../services/todo';
 
-interface Todo {
-  text: string;
-  completed: boolean;
-}
+
 
 @Component({
   selector: 'app-todo-list',
-  imports: [],
   templateUrl: './todo-list.html',
-  styleUrl: './todo-list.css',
 })
 export class TodoList {
-
   @Input()
-  todos: Todo[] = [];
-
+  todos: TodoItem[] = [];
 
   @Output()
   delete = new EventEmitter<number>();
 
-
   @Output()
   toggle = new EventEmitter<number>();
 
-
-  deleteTodo(index: number) {
+  deleteTodo(index: number): void {
     this.delete.emit(index);
   }
 
-
-  toggleTodo(index: number) {
+  toggleTodo(index: number): void {
     this.toggle.emit(index);
   }
 }
